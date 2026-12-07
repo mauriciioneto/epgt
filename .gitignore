@@ -1,0 +1,9 @@
+node_modules/
+qa/
+referencias/
+Referencias Site/
+dist/
+.DS_Store
+Thumbs.db
+debug.log
+*.log
