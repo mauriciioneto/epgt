@@ -17,8 +17,8 @@ const courses = [
   ['Segurança do Trabalho', 'seguranca-do-trabalho'],
 ];
 
-const active = (id) => page === id ? ' active' : '';
-const courseLinks = courses.map(([name, slug]) => `<a href="${root}cursos/${slug}/">${name}</a>`).join('');
+const active = (id) => (page === id || (id === 'emt' && page === 'cursos')) ? ' active' : '';
+const courseLinks = `<a class="dropdown-overview" href="${root}ensino-medio-tecnico/">Visão geral do Ensino Médio Técnico</a>${courses.map(([name, slug]) => `<a href="${root}cursos/${slug}/">${name}</a>`).join('')}`;
 
 document.querySelector('[data-site-header]').innerHTML = `
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -30,8 +30,8 @@ document.querySelector('[data-site-header]').innerHTML = `
       <nav class="main-nav" aria-label="Navegação principal">
         <ul class="nav-list">
           <li><a class="nav-link${active('inicio')}" href="${root}">Início</a></li>
-          <li><a class="nav-link${active('escola')}" href="${root}a-escola/">A escola</a></li>
-          <li class="nav-item"><a class="nav-link${active('cursos')}" href="${root}#cursos">Cursos <span aria-hidden="true">+</span></a><div class="dropdown">${courseLinks}</div></li>
+          <li><a class="nav-link${active('escola')}" href="${root}#a-escola">A escola</a></li>
+          <li class="nav-item"><a class="nav-link${active('emt')}" href="${root}ensino-medio-tecnico/">Ensino Médio Técnico <span aria-hidden="true">+</span></a><div class="dropdown">${courseLinks}</div></li>
           <li><a class="nav-link${active('selecao')}" href="${root}processo-seletivo/">Processo seletivo</a></li>
           <li><a class="nav-link${active('vida')}" href="${root}vida-na-epgt/">Vida na EPGT</a></li>
           <li><a class="nav-link${active('contato')}" href="${root}contato/">Contato</a></li>
@@ -65,8 +65,8 @@ document.querySelector('[data-site-footer]').innerHTML = `
         <div class="footer-col">
           <h3>Navegação</h3>
           <nav class="footer-nav" aria-label="Navegação do rodapé">
-            <a href="${root}a-escola/">A escola</a>
-            <a href="${root}#cursos">Cursos</a>
+            <a href="${root}#a-escola">A escola</a>
+            <a href="${root}ensino-medio-tecnico/">Ensino Médio Técnico</a>
             <a href="${root}vida-na-epgt/">Vida na EPGT</a>
             <a href="${root}processo-seletivo/">Processo seletivo</a>
           </nav>
