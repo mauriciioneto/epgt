@@ -106,6 +106,7 @@ body[data-page="inicio"] .hero { margin-top: -98px; padding: clamp(8rem, 12vw, 1
 .quick-access-downloads { display:grid; gap:.1rem; margin-top:.25rem; padding-top:.4rem; border-top:1px solid var(--line); }
 .quick-access-menu .quick-access-note { padding:.45rem .8rem .25rem; color:var(--muted); font-size:.75rem; line-height:1.35; }
 .mobile-quick-links { display:none; }
+.mobile-nav-head,.mobile-menu-close { display:none; }
 .menu-toggle { display:none; width:48px; height:48px; border:1px solid var(--line); border-radius: 50%; background:white; }
 
 .hero { position: relative; overflow: clip; padding: clamp(3.5rem, 6vw, 5.5rem) 0; display: flex; align-items: center; }
