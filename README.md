@@ -1,18 +1,21 @@
-# EPGT — nova identidade digital
+# EPGT — identidade digital
 
-Site estático multipáginas da EEEP Maria Giselda Coelho Teixeira, preparado para hospedagem no GitHub Pages.
+Site estático multipáginas da EEEP Maria Giselda Coelho Teixeira.
 
-## Páginas
+## Páginas públicas
 
 - Início
 - A escola
-- Processo seletivo
-- Vida na EPGT
-- Contato
+- Ensino Médio Técnico
 - Administração
 - Guia de Turismo
 - Segurança Cibernética
 - Segurança do Trabalho
+- Contato
+- Acessibilidade
+- Página 404
+
+A página do processo seletivo fica preservada como referência, mas fora da navegação pública e marcada `noindex` até a próxima edição.
 
 ## Desenvolvimento local
 
@@ -23,29 +26,18 @@ npm run serve
 
 Abra `http://localhost:4173`.
 
-## Verificação
+## Scripts de apoio
 
-```bash
-npm test
-```
+- `npm run capture:proa` e `npm run capture:senac` capturam referências visuais.
+- `npm test` executa a verificação automatizada e gera imagens em `qa/`.
 
-O teste percorre as nove rotas no Chromium, verifica carregamento, fontes locais, estrutura básica, ausência de overflow horizontal e erros do navegador, além de gerar capturas em `qa/`.
+## Hospedagem
 
-## Referência PROA
+O projeto é estático e não requer build. Para publicar futuramente na Cloudflare, é possível usar Pages ou Workers Static Assets. O arquivo `_headers` contém cabeçalhos básicos para hospedagem estática. Configure HSTS e uma política CSP depois de definir o domínio e validar todos os serviços externos usados pelo site.
 
-```bash
-npm run capture:proa
-```
+## Ativos
 
-O script abre a home do PROA em 1920 × 1080, percorre a página para carregar imagens e animações, salva dez capturas com cerca de 100 px de sobreposição e uma captura integral em `referencias/PROA/`.
-
-## GitHub Pages
-
-O projeto não exige build. Publique a raiz do repositório pela opção **Deploy from a branch**. O arquivo `.nojekyll` evita processamento pelo Jekyll.
-
-## Conteúdo e ativos
-
-- Clash Grotesk e Helvetica Neue são carregadas localmente da pasta `FONTES/`.
-- O mural do Instagram usa o feed JSON do Worker da escola, com atualização programada. Os cards abrem as publicações originais; a publicação de “Futuras Cientistas” é ocultada por seu identificador, pois foi reposicionada manualmente na grade do Instagram.
-- As fotografias utilizadas pelo site ficam em `assets/images/`.
-- As listas de disciplinas das páginas de curso são componentes técnicos representativos e precisam ser validadas contra a matriz curricular vigente antes da publicação institucional.
+- Clash Grotesk e Helvetica Neue são carregadas localmente da pasta `fonts/`.
+- As imagens e animações SVG usadas pelo site ficam em `assets/images/`.
+- O mural do Instagram usa um feed público hospedado no Cloudflare Worker da escola.
+- As listas de disciplinas nas páginas de curso são conteúdos representativos e precisam ser validadas contra a matriz curricular vigente antes da publicação institucional.

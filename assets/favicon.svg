@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#f5f6f2"/>
-  <rect x="10" y="10" width="20" height="20" rx="5" fill="#2457f5"/>
-  <path d="M34 10h20v20H34z" fill="#15a86b"/>
-  <path d="M10 34h20v20H10z" fill="#ffd21c"/>
-  <path d="M34 34h20v20H34z" fill="#f24a3d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 381 386" role="img" aria-label="Símbolo da EEEP Giselda Teixeira">
+  <defs>
+    <linearGradient id="azul" x1="-3281.78" y1="479.59" x2="-3041.22" y2="479.59" gradientTransform="translate(2815.98 2013.81) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#008dd6"/><stop offset=".3" stop-color="#1d9ada"/><stop offset=".76" stop-color="#70bfe7"/><stop offset=".99" stop-color="#a4d7f0"/></linearGradient>
+    <linearGradient id="verde" x1="-3054.66" y1="444.02" x2="-3054.66" y2="693.61" gradientTransform="translate(2815.98 2013.81) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00c853"/><stop offset=".54" stop-color="#00aa47"/><stop offset="1" stop-color="#008137"/></linearGradient>
+    <linearGradient id="amarelo" x1="-3270.36" y1="656.63" x2="-3013.28" y2="661.76" gradientTransform="translate(2815.98 2013.81) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f89c1c"/><stop offset=".5" stop-color="#f8b918"/><stop offset=".99" stop-color="#f8ea13"/></linearGradient>
+    <linearGradient id="vermelho" x1="-3233.6" y1="462.1" x2="-3233.6" y2="677.8" gradientTransform="translate(2815.98 2013.81) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff1d25"/><stop offset=".63" stop-color="#ff3a3e"/><stop offset=".99" stop-color="#f55"/></linearGradient>
+    <linearGradient id="verde-bola" x1="-2984.5" y1="538.7" x2="-2984.5" y2="604.11" gradientTransform="translate(2815.98 2013.81) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00c853"/><stop offset=".54" stop-color="#00aa47"/><stop offset="1" stop-color="#008137"/></linearGradient>
+    <linearGradient id="azul-bola" x1="-3209.77" y1="409.19" x2="-3058.45" y2="409.19" gradientTransform="translate(2815.98 2013.81) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#008dd6"/><stop offset=".3" stop-color="#1d9ada"/><stop offset=".76" stop-color="#70bfe7"/><stop offset=".99" stop-color="#a4d7f0"/></linearGradient>
+    <linearGradient id="amarelo-bola" x1="-3088.92" y1="729.18" x2="-3204.81" y2="729.18" gradientTransform="translate(2815.98 2013.81) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f89c1c"/><stop offset=".5" stop-color="#f8b918"/><stop offset=".99" stop-color="#f8ea13"/></linearGradient>
+    <linearGradient id="vermelho-bola" x1="-3303.76" y1="516.68" x2="-3303.76" y2="630.29" gradientTransform="translate(2815.98 2013.81) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff1d25"/><stop offset=".63" stop-color="#ff3a3e"/><stop offset=".99" stop-color="#f55"/></linearGradient>
+  </defs>
+  <path fill="url(#azul)" d="M380.38,193.71c-.01,15.79-12.68,28.68-28.47,28.89-32.78,.45-87.34-6.45-133.15-49.32-51.06-47.79-58.4-109.49-57.68-144.99C161.4,12.56,174.26,0,189.99,0c.19,0,.39,0,.58,0,15.79,0,28.56,12.66,28.92,28.44,.59,26.24,7.88,65.69,40.93,97.44,30.8,29.57,67.33,36.49,92.03,37.2,15.59,.45,27.95,13.33,27.94,28.93v1.7Z"/>
+  <path fill="url(#verde)" d="M380.53,192.07c-.01-15.79-12.69-28.69-28.48-28.9-32.78-.45-87.33,6.45-133.14,49.32-51.06,47.78-58.4,109.48-57.68,144.98,.32,15.73,13.19,28.3,28.93,28.3h.55c15.79,0,28.57-12.67,28.93-28.45,.59-26.24,7.88-65.69,40.93-97.42,30.79-29.57,67.32-36.48,92.02-37.2,15.6-.46,27.96-13.33,27.95-28.94v-1.68Z"/>
+  <path fill="url(#amarelo)" d="M.15,192.38c.01-15.79,12.68-28.68,28.47-28.89,32.78-.45,87.34,6.45,133.15,49.32,51.06,47.79,58.4,109.49,57.68,144.99-.32,15.72-13.19,28.29-28.91,28.29-.19,0-.39,0-.58,0-15.79,0-28.56-12.66-28.92-28.44-.59-26.24-7.88-65.69-40.93-97.44-30.8-29.57-67.33-36.49-92.03-37.2-15.59-.45-27.95-13.33-27.94-28.93v-1.7Z"/>
+  <path fill="url(#vermelho)" d="M0,194.03c.01,15.79,12.69,28.69,28.48,28.9,32.78,.45,87.33-6.45,133.14-49.32,51.06-47.78,58.4-109.48,57.68-144.98-.32-15.73-13.19-28.3-28.93-28.3h-.55c-15.79,0-28.57,12.67-28.93,28.45-.59,26.24-7.88,65.69-40.93,97.42-30.79,29.57-67.32,36.48-92.02,37.2C12.35,163.86-.01,176.74,0,192.35v1.68Z"/>
+  <circle fill="url(#verde-bola)" cx="302.77" cy="306.3" r="39.73"/><circle fill="url(#azul-bola)" cx="302.92" cy="79.43" r="39.73"/><circle fill="url(#amarelo-bola)" cx="76.65" cy="305.7" r="39.73"/><circle fill="url(#vermelho-bola)" cx="77.01" cy="80.55" r="39.73"/>
 </svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Desenvolvimento Contínuo — EPGT">
+  <style>
+    .g5-wave { transform-origin: 96px 304px; animation: g5-expand 7.2s linear infinite; }
+    .g5-w1 { animation-delay: 0s; }
+    .g5-w2 { animation-delay: -1.8s; }
+    .g5-w3 { animation-delay: -3.6s; }
+    .g5-w4 { animation-delay: -5.4s; }
+    .g5-eco { transform-origin: 96px 304px; animation: g5-eco-expand 7.2s linear infinite; }
+    .g5-eco-2 { animation-delay: -3.6s; }
+    .g5-seed { transform-origin: 96px 304px; animation: g5-seed-beat 3.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+    @keyframes g5-expand {
+      0% { transform: scale(.08); opacity: 0; }
+      14%, 82% { opacity: 1; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+    @keyframes g5-eco-expand {
+      0% { transform: scale(.45); opacity: 0; }
+      20% { opacity: .9; }
+      80% { opacity: .7; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    @keyframes g5-seed-beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .g5-wave, .g5-eco, .g5-seed { animation: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="epgt05-clip"><rect x="68" y="68" width="264" height="264" rx="56" /></clipPath>
+  </defs>
+  <circle class="g5-eco" cx="96" cy="304" r="218" stroke="#2B6CF6" stroke-width="2" />
+  <circle class="g5-eco g5-eco-2" cx="96" cy="304" r="218" stroke="#00B884" stroke-width="2" stroke-dasharray="18 12" />
+  <g clip-path="url(#epgt05-clip)">
+    <rect x="68" y="68" width="264" height="264" rx="56" fill="#2B6CF6" fill-opacity=".06" />
+    <circle class="g5-wave g5-w1" cx="96" cy="304" r="220" stroke="#2B6CF6" stroke-width="46" />
+    <circle class="g5-wave g5-w2" cx="96" cy="304" r="220" stroke="#00B884" stroke-width="46" />
+    <circle class="g5-wave g5-w3" cx="96" cy="304" r="220" stroke="#8AAEFA" stroke-width="46" />
+    <circle class="g5-wave g5-w4" cx="96" cy="304" r="220" stroke="#73D8BB" stroke-width="46" />
+    <circle class="g5-seed" cx="96" cy="304" r="34" fill="#00B884" />
+    <circle cx="96" cy="304" r="12" fill="#fff" />
+  </g>
+  <rect x="68" y="68" width="264" height="264" rx="56" stroke="#2B6CF6" stroke-opacity=".28" stroke-width="2" />
+</svg>

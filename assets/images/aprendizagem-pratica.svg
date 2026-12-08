@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Aprendizagem na Prática — EPGT">
+  <style>
+    .g4-arch { transform-origin: 200px 200px; animation: g4-arch-cycle 9s cubic-bezier(.68, 0, .32, 1) infinite; }
+    .g4-piece { transform-origin: 200px 200px; animation: g4-piece-cycle 9s cubic-bezier(.68, 0, .32, 1) infinite; }
+    .g4-morph-box { transform-origin: 200px 200px; animation: g4-morph-shape 9s cubic-bezier(.68, 0, .32, 1) infinite; }
+    .g4-blueprint { transform-origin: 200px 200px; animation: g4-blueprint-spin 9s linear infinite; }
+    @keyframes g4-arch-cycle {
+      0%, 22% { transform: translate(-18px, 0) rotate(0deg); }
+      33%, 55% { transform: translate(0, -16px) rotate(90deg); }
+      66%, 88% { transform: translate(18px, 0) rotate(180deg); }
+      100% { transform: translate(-18px, 0) rotate(360deg); }
+    }
+    @keyframes g4-piece-cycle {
+      0%, 22% { transform: translate(20px, 0); }
+      33%, 55% { transform: translate(0, 38px); }
+      66%, 88% { transform: translate(-20px, 0); }
+      100% { transform: translate(20px, 0); }
+    }
+    @keyframes g4-morph-shape {
+      0%, 22% { rx: 46; transform: scale(1, 1); }
+      33%, 55% { rx: 14; transform: scale(1.22, .78); }
+      66%, 88% { rx: 28; transform: scale(.95, 1.18); }
+      100% { rx: 46; transform: scale(1, 1); }
+    }
+    @keyframes g4-blueprint-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .g4-arch, .g4-piece, .g4-morph-box, .g4-blueprint { animation: none; }
+    }
+  </style>
+  <circle class="g4-blueprint" cx="200" cy="200" r="134" stroke="#FF5449" stroke-width="2" stroke-dasharray="140 28 24 28" stroke-linecap="round" opacity=".55" />
+  <g class="g4-arch">
+    <path d="M 200 90 A 110 110 0 0 0 200 310 L 200 254 A 54 54 0 0 1 200 146 Z" fill="#FF5449" />
+  </g>
+  <g class="g4-piece">
+    <rect class="g4-morph-box" x="154" y="154" width="92" height="92" rx="46" fill="#FFC42E" />
+    <circle cx="200" cy="200" r="10" fill="#fff" />
+  </g>
+</svg>

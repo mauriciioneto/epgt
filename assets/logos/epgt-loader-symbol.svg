@@ -1,0 +1,107 @@
+<svg class="logo-symbol-svg" role="img" aria-label="Símbolo animado da EEEP Giselda Teixeira" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Gradientes oficiais das 4 cores -->
+              <linearGradient id="site-grad-red" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF1717" />
+                <stop offset="100%" stop-color="#FF5252" />
+              </linearGradient>
+              <linearGradient id="site-grad-blue" x1="100" y1="20" x2="220" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0284C7" />
+                <stop offset="100%" stop-color="#60A5FA" />
+              </linearGradient>
+              <linearGradient id="site-grad-green" x1="100" y1="100" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00A83F" />
+                <stop offset="100%" stop-color="#00D25B" />
+              </linearGradient>
+              <linearGradient id="site-grad-yellow" x1="20" y1="100" x2="140" y2="220" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F59E0B" />
+                <stop offset="100%" stop-color="#FDE047" />
+              </linearGradient>
+
+              <!-- Geometria exata dos 4 braços em cápsula -->
+              <path id="site-arm-red" d="M 103 28 A 17 17 0 0 1 137 28 A 109 109 0 0 1 28 137 A 17 17 0 0 1 28 103 A 75 75 0 0 0 103 28 Z" />
+              <path id="site-arm-yellow" d="M 28 137 A 17 17 0 0 1 28 103 A 109 109 0 0 1 137 212 A 17 17 0 0 1 103 212 A 75 75 0 0 0 28 137 Z" />
+              <path id="site-arm-green" d="M 212 103 A 17 17 0 0 1 212 137 A 75 75 0 0 0 137 212 A 17 17 0 0 1 103 212 A 109 109 0 0 1 212 103 Z" />
+              <path id="site-arm-blue" d="M 103 28 A 17 17 0 0 1 137 28 A 75 75 0 0 0 212 103 A 17 17 0 0 1 212 137 A 109 109 0 0 1 103 28 Z" />
+
+              <!-- Máscaras SVG: garantem ZERO linhas cruzando ou vazando sob braços da frente -->
+              <mask id="site-mask-cut-red">
+                <rect width="100%" height="100%" fill="#FFFFFF" />
+                <use href="#site-arm-red" fill="#000000" stroke="#000000" stroke-width="1.6" />
+              </mask>
+
+              <mask id="site-mask-cut-yellow">
+                <rect width="100%" height="100%" fill="#FFFFFF" />
+                <use href="#site-arm-yellow" fill="#000000" stroke="#000000" stroke-width="1.6" />
+              </mask>
+
+              <mask id="site-mask-cut-red-green">
+                <rect width="100%" height="100%" fill="#FFFFFF" />
+                <use href="#site-arm-red" fill="#000000" stroke="#000000" stroke-width="1.6" />
+                <use href="#site-arm-green" fill="#000000" stroke="#000000" stroke-width="1.6" />
+              </mask>
+            </defs>
+
+            <!-- 1. AZUL (atrás de Vermelho e Verde) -->
+            <g class="quad-group quad-blue" mask="url(#site-mask-cut-red-green)">
+              <g class="fill-part">
+                <use href="#site-arm-blue" fill="url(#site-grad-blue)" />
+                <circle cx="190" cy="50" r="24" fill="url(#site-grad-blue)" />
+              </g>
+              <g class="line-part" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#site-arm-blue" class="line-path line-blue" stroke="url(#site-grad-blue)" />
+                <circle class="line-circle line-blue" cx="190" cy="50" r="24" stroke="url(#site-grad-blue)" />
+              </g>
+            </g>
+
+            <!-- 2. VERDE (atrás de Amarelo, à frente de Azul) -->
+            <g class="quad-group quad-green" mask="url(#site-mask-cut-yellow)">
+              <g class="fill-part">
+                <use href="#site-arm-green" fill="url(#site-grad-green)" />
+                <circle cx="190" cy="190" r="24" fill="url(#site-grad-green)" />
+              </g>
+              <g class="line-part" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#site-arm-green" class="line-path line-green" stroke="url(#site-grad-green)" />
+                <circle class="line-circle line-green" cx="190" cy="190" r="24" stroke="url(#site-grad-green)" />
+              </g>
+            </g>
+
+            <!-- 3. AMARELO (atrás de Vermelho, à frente de Verde e Azul) -->
+            <g class="quad-group quad-yellow" mask="url(#site-mask-cut-red)">
+              <g class="fill-part">
+                <use href="#site-arm-yellow" fill="url(#site-grad-yellow)" />
+                <circle cx="50" cy="190" r="24" fill="url(#site-grad-yellow)" />
+              </g>
+              <g class="line-part" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#site-arm-yellow" class="line-path line-yellow" stroke="url(#site-grad-yellow)" />
+                <circle class="line-circle line-yellow" cx="50" cy="190" r="24" stroke="url(#site-grad-yellow)" />
+              </g>
+            </g>
+
+            <!-- 4. VERMELHO (no topo de todos) -->
+            <g class="quad-group quad-red">
+              <g class="fill-part">
+                <use href="#site-arm-red" fill="url(#site-grad-red)" />
+                <circle cx="50" cy="50" r="24" fill="url(#site-grad-red)" />
+              </g>
+              <g class="line-part" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#site-arm-red" class="line-path line-red" stroke="url(#site-grad-red)" />
+                <circle class="line-circle line-red" cx="50" cy="50" r="24" stroke="url(#site-grad-red)" />
+              </g>
+            </g>
+          <style>
+  .line-part { opacity: 1; animation: loader-line 5.2s ease-in-out infinite; }
+  .line-path { stroke-dasharray: 460; stroke-dashoffset: 460; animation: loader-draw 5.2s ease-in-out infinite; }
+  .line-circle { stroke-dasharray: 160; stroke-dashoffset: 160; animation: loader-draw-circle 5.2s ease-in-out infinite; }
+  .line-red { animation-delay: .04s; } .line-blue { animation-delay: .14s; }
+  .line-green { animation-delay: .24s; } .line-yellow { animation-delay: .34s; }
+  .fill-part { opacity: 0; animation: loader-fill 5.2s ease-in-out infinite; }
+  @keyframes loader-line { 0%, 25% { opacity: 1; } 27.5%, 100% { opacity: 0; } }
+  @keyframes loader-draw { 0% { stroke-dashoffset: 460; } 16.3%, 25% { stroke-dashoffset: 0; } 27.5%, 100% { stroke-dashoffset: 460; } }
+  @keyframes loader-draw-circle { 0% { stroke-dashoffset: 160; } 10.5%, 25% { stroke-dashoffset: 0; } 27.5%, 100% { stroke-dashoffset: 160; } }
+  @keyframes loader-fill { 0%, 18.2% { opacity: 0; } 27.5%, 76% { opacity: 1; } 80%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .line-part { display: none; }
+    .fill-part { opacity: 1; animation: none; }
+  }
+</style></svg>

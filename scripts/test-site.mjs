@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const base = 'http://127.0.0.1:4173';
 const routes = [
-  '/', '/a-escola/', '/processo-seletivo/', '/vida-na-epgt/', '/contato/',
+  '/', '/a-escola/', '/acessibilidade/', '/contato/', '/ensino-medio-tecnico/',
   '/cursos/administracao/', '/cursos/guia-de-turismo/',
   '/cursos/seguranca-cibernetica/', '/cursos/seguranca-do-trabalho/',
 ];

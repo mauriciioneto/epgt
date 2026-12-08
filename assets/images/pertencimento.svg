@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Pertencimento — EPGT">
+  <style>
+    .g3-collective { transform-origin: 200px 200px; animation: g3-breathe 8.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g3-tl { transform-origin: 146px 146px; animation: g3-move-tl 8.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g3-tr { transform-origin: 254px 146px; animation: g3-move-tr 8.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g3-br { transform-origin: 254px 254px; animation: g3-move-br 8.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g3-bl { transform-origin: 146px 254px; animation: g3-move-bl 8.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g3-core { transform-origin: 200px 200px; animation: g3-core-bloom 8.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g3-halo { transform-origin: 200px 200px; stroke-dasharray: 867; animation: g3-halo-draw 8.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+    @keyframes g3-move-tl {
+      0%, 10% { transform: translate(-24px, -24px) rotate(-18deg); }
+      38%, 68% { transform: translate(0, 0) rotate(0deg); }
+      90%, 100% { transform: translate(-24px, -24px) rotate(-18deg); }
+    }
+    @keyframes g3-move-tr {
+      0%, 14% { transform: translate(26px, -20px) rotate(22deg); }
+      42%, 68% { transform: translate(0, 0) rotate(0deg); }
+      88%, 100% { transform: translate(26px, -20px) rotate(22deg); }
+    }
+    @keyframes g3-move-br {
+      0%, 12% { transform: translate(24px, 24px) rotate(-20deg); }
+      40%, 68% { transform: translate(0, 0) rotate(0deg); }
+      90%, 100% { transform: translate(24px, 24px) rotate(-20deg); }
+    }
+    @keyframes g3-move-bl {
+      0%, 16% { transform: translate(-22px, 26px) rotate(16deg); }
+      44%, 68% { transform: translate(0, 0) rotate(0deg); }
+      88%, 100% { transform: translate(-22px, 26px) rotate(16deg); }
+    }
+    @keyframes g3-breathe {
+      0%, 35% { transform: rotate(0deg); }
+      54% { transform: rotate(12deg); }
+      72%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes g3-core-bloom {
+      0%, 32% { transform: scale(0) rotate(0deg); opacity: 0; }
+      48%, 66% { transform: scale(1) rotate(45deg); opacity: 1; }
+      82%, 100% { transform: scale(0) rotate(90deg); opacity: 0; }
+    }
+    @keyframes g3-halo-draw {
+      0%, 15% { stroke-dashoffset: 680; transform: rotate(0deg); opacity: .4; }
+      48%, 66% { stroke-dashoffset: 120; transform: rotate(45deg); opacity: 1; }
+      90%, 100% { stroke-dashoffset: 680; transform: rotate(90deg); opacity: .4; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .g3-collective, .g3-tl, .g3-tr, .g3-br, .g3-bl, .g3-core, .g3-halo { animation: none; }
+    }
+  </style>
+  <circle class="g3-halo" cx="200" cy="200" r="138" stroke="#FF9089" stroke-width="2" stroke-linecap="round" />
+  <g class="g3-collective">
+    <g class="g3-tl"><path d="M 146 100 A 46 46 0 0 1 192 146 L 192 178 A 14 14 0 0 1 178 192 L 146 192 A 46 46 0 0 1 100 146 A 46 46 0 0 1 146 100 Z" fill="#2B6CF6" /></g>
+    <g class="g3-tr"><path d="M 254 100 A 46 46 0 0 1 300 146 A 46 46 0 0 1 254 192 L 222 192 A 14 14 0 0 1 208 178 L 208 146 A 46 46 0 0 1 254 100 Z" fill="#FF5449" /></g>
+    <g class="g3-br"><path d="M 222 208 L 254 208 A 46 46 0 0 1 300 254 A 46 46 0 0 1 254 300 A 46 46 0 0 1 208 254 L 208 222 A 14 14 0 0 1 222 208 Z" fill="#2B6CF6" /></g>
+    <g class="g3-bl"><path d="M 146 208 L 178 208 A 14 14 0 0 1 192 222 L 192 254 A 46 46 0 0 1 146 300 A 46 46 0 0 1 100 254 A 46 46 0 0 1 146 208 Z" fill="#FF5449" /></g>
+    <rect class="g3-core" x="191" y="191" width="18" height="18" rx="4" fill="#fff" stroke="#FF5449" stroke-width="2" />
+  </g>
+</svg>

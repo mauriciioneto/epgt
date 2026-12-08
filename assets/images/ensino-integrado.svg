@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Ensino Integrado — EPGT">
+  <style>
+    .g1-assembly {
+      transform-origin: 200px 200px;
+      animation: g1-spin 7.5s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    .g1-left { animation: g1-left-lock 7.5s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g1-right { animation: g1-right-lock 7.5s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g1-portal {
+      transform-origin: 200px 200px;
+      animation: g1-portal-pulse 7.5s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    .g1-ring {
+      transform-origin: 200px 200px;
+      stroke-dasharray: 842;
+      animation: g1-ring-draw 7.5s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    .g1-orbit-dot {
+      transform-origin: 200px 200px;
+      animation: g1-dot-spin 7.5s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    @keyframes g1-left-lock {
+      0%, 10% { transform: translate(-22px, -12px); }
+      32%, 68% { transform: translate(0, 0); }
+      90%, 100% { transform: translate(-22px, -12px); }
+    }
+    @keyframes g1-right-lock {
+      0%, 10% { transform: translate(22px, 12px); }
+      32%, 68% { transform: translate(0, 0); }
+      90%, 100% { transform: translate(22px, 12px); }
+    }
+    @keyframes g1-spin {
+      0%, 28% { transform: rotate(0deg); }
+      68%, 82% { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes g1-portal-pulse {
+      0%, 28% { transform: scale(0); }
+      46%, 64% { transform: scale(1); }
+      82%, 100% { transform: scale(0); }
+    }
+    @keyframes g1-ring-draw {
+      0%, 12% { stroke-dashoffset: 620; transform: rotate(-30deg); opacity: .45; }
+      42%, 66% { stroke-dashoffset: 0; transform: rotate(0deg); opacity: 1; }
+      90%, 100% { stroke-dashoffset: 620; transform: rotate(45deg); opacity: .45; }
+    }
+    @keyframes g1-dot-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .g1-assembly, .g1-left, .g1-right, .g1-portal, .g1-ring, .g1-orbit-dot { animation: none; }
+    }
+  </style>
+  <defs>
+    <mask id="epgt01-mask">
+      <rect width="400" height="400" fill="white" />
+      <circle class="g1-portal" cx="200" cy="200" r="24" fill="black" />
+    </mask>
+  </defs>
+  <circle class="g1-ring" cx="200" cy="200" r="134" stroke="#2B6CF6" stroke-width="2" stroke-linecap="round" />
+  <g class="g1-orbit-dot"><circle cx="200" cy="66" r="5" fill="#FFC42E" /></g>
+  <g class="g1-assembly" mask="url(#epgt01-mask)">
+    <g class="g1-left">
+      <path d="M 200 88 A 112 112 0 0 0 200 312 A 56 56 0 0 0 200 200 A 56 56 0 0 1 200 88 Z" fill="#2B6CF6" />
+      <circle cx="200" cy="256" r="16" fill="#FFC42E" />
+    </g>
+    <g class="g1-right">
+      <path d="M 200 88 A 112 112 0 0 1 200 312 A 56 56 0 0 0 200 200 A 56 56 0 0 1 200 88 Z" fill="#FFC42E" />
+      <circle cx="200" cy="144" r="16" fill="#2B6CF6" />
+    </g>
+  </g>
+  <circle class="g1-portal" cx="200" cy="200" r="14" stroke="#759FF9" stroke-width="2" />
+</svg>

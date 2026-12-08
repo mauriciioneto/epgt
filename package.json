@@ -5,6 +5,7 @@
   "description": "Nova identidade digital da EEEP Maria Giselda Coelho Teixeira",
   "scripts": {
     "capture:proa": "node scripts/capture-proa.mjs",
+    "capture:senac": "node scripts/capture-senac.mjs",
     "serve": "npx serve . -l 4173 --no-clipboard",
     "test": "node scripts/test-site.mjs"
   },

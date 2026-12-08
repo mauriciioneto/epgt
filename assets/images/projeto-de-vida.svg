@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" role="img" aria-label="Projeto de Vida — EPGT">
+  <style>
+    .g2-arm { transform-origin: 108px 296px; }
+    .g2-arm-2 { animation: g2-fan-2 8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g2-arm-3 { animation: g2-fan-3 8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g2-arm-4 { animation: g2-fan-4 8s cubic-bezier(.65, 0, .35, 1) infinite; }
+    .g2-arc-eco {
+      stroke-dasharray: 346;
+      animation: g2-eco-sweep 8s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    .g2-track-cut {
+      stroke-dasharray: 260;
+      animation: g2-track-reveal 8s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    .g2-pivot-ring {
+      transform-origin: 108px 296px;
+      animation: g2-pivot-pulse 8s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    @keyframes g2-fan-2 {
+      0%, 10% { transform: rotate(0deg); }
+      38%, 68% { transform: rotate(30deg); }
+      92%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes g2-fan-3 {
+      0%, 12% { transform: rotate(0deg); }
+      44%, 66% { transform: rotate(60deg); }
+      90%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes g2-fan-4 {
+      0%, 14% { transform: rotate(0deg); }
+      50%, 64% { transform: rotate(90deg); }
+      88%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes g2-eco-sweep {
+      0%, 12% { stroke-dashoffset: 346; opacity: .3; }
+      50%, 66% { stroke-dashoffset: 0; opacity: 1; }
+      90%, 100% { stroke-dashoffset: 346; opacity: .3; }
+    }
+    @keyframes g2-track-reveal {
+      0%, 18% { stroke-dashoffset: 260; }
+      52%, 66% { stroke-dashoffset: 0; }
+      88%, 100% { stroke-dashoffset: 260; }
+    }
+    @keyframes g2-pivot-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .g2-arm-2, .g2-arm-3, .g2-arm-4, .g2-arc-eco, .g2-track-cut, .g2-pivot-ring { animation: none; }
+    }
+  </style>
+  <defs>
+    <mask id="epgt02-mask">
+      <rect width="400" height="400" fill="white" />
+      <path class="g2-track-cut" d="M 108 164 A 132 132 0 0 1 240 296" stroke="black" stroke-width="10" stroke-linecap="round" />
+    </mask>
+  </defs>
+  <path class="g2-arc-eco" d="M 108 76 A 220 220 0 0 1 328 296" stroke="#00B884" stroke-width="2" stroke-linecap="round" />
+  <g mask="url(#epgt02-mask)">
+    <rect class="g2-arm g2-arm-4" x="78" y="96" width="60" height="230" rx="30" fill="#FFD979" />
+    <rect class="g2-arm g2-arm-3" x="78" y="96" width="60" height="230" rx="30" fill="#FFC42E" />
+    <rect class="g2-arm g2-arm-2" x="78" y="96" width="60" height="230" rx="30" fill="#6BD6B8" />
+    <rect x="78" y="96" width="60" height="230" rx="30" fill="#00B884" />
+  </g>
+  <circle cx="108" cy="296" r="14" fill="#FFC42E" />
+  <circle class="g2-pivot-ring" cx="108" cy="296" r="22" stroke="#FFC42E" stroke-width="2" />
+</svg>

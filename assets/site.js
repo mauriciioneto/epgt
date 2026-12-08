@@ -1,13 +1,89 @@
 const root = document.body.dataset.base || '';
 const page = document.body.dataset.page || '';
+const pageLoader = document.createElement('div');
+pageLoader.className = 'page-loader';
+pageLoader.setAttribute('role', 'status');
+pageLoader.setAttribute('aria-live', 'polite');
+pageLoader.setAttribute('aria-atomic', 'true');
+pageLoader.innerHTML = `
+  <img class="loader-lockup" src="${root}assets/logos/epgt-loader-lockup.svg?v=20261207-vector-wordmark-fit2" alt="" width="285" height="112" fetchpriority="high">
+  <div class="loader-progress" role="progressbar" aria-label="Carregamento do site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"><span></span></div>
+  <p class="loader-caption">Carregando o site da EPGT…</p>`;
+document.body.prepend(pageLoader);
+const loaderProgress = pageLoader.querySelector('.loader-progress');
+const loaderCaption = pageLoader.querySelector('.loader-caption');
+const pageImages = [...document.images];
+pageImages.forEach((image) => {
+  if (image.loading === 'lazy') {
+    image.fetchPriority = 'low';
+    image.loading = 'eager';
+  }
+});
+const imageReady = (image) => image.complete ? Promise.resolve() : new Promise((resolve) => {
+  image.addEventListener('load', resolve, { once: true });
+  image.addEventListener('error', resolve, { once: true });
+});
+const fontsReady = document.fonts?.ready || Promise.resolve();
+const documentResourcesReady = document.readyState === 'complete'
+  ? Promise.resolve()
+  : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+const resources = [...pageImages.map(imageReady), fontsReady, documentResourcesReady];
+let settledResources = 0;
+const updateLoaderProgress = (value) => {
+  const progress = Math.max(8, Math.min(100, Math.round(value)));
+  loaderProgress.style.setProperty('--loader-progress', `${progress}%`);
+  loaderProgress.setAttribute('aria-valuenow', String(progress));
+};
+resources.forEach((resource) => Promise.resolve(resource).catch(() => {}).then(() => {
+  settledResources += 1;
+  updateLoaderProgress(8 + (settledResources / resources.length) * 84);
+}));
+let loaderFinished = false;
+const hidePageLoader = () => {
+  if (loaderFinished) return;
+  loaderFinished = true;
+  document.documentElement.classList.remove('is-loading');
+  pageLoader.classList.add('is-leaving');
+  window.setTimeout(() => pageLoader.remove(), 500);
+};
+Promise.all(resources.map((resource) => Promise.resolve(resource).catch(() => {}))).then(() => {
+  updateLoaderProgress(100);
+  loaderCaption.textContent = 'Tudo pronto!';
+  window.setTimeout(hidePageLoader, 1000);
+});
+
+const backToTop = document.createElement('button');
+backToTop.className = 'back-to-top';
+backToTop.type = 'button';
+backToTop.disabled = true;
+backToTop.tabIndex = -1;
+backToTop.setAttribute('aria-label', 'Voltar ao topo da página');
+backToTop.setAttribute('aria-hidden', 'true');
+backToTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-7 7 7M12 7v13"/></svg>';
+document.body.append(backToTop);
+const updateBackToTop = () => {
+  const visible = window.scrollY > 420;
+  backToTop.classList.toggle('is-visible', visible);
+  backToTop.disabled = !visible;
+  backToTop.tabIndex = visible ? 0 : -1;
+  backToTop.setAttribute('aria-hidden', String(!visible));
+};
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+updateBackToTop();
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 const favicon = document.createElement('link');
 favicon.rel = 'icon';
-favicon.href = `${root}assets/favicon.svg`;
+favicon.href = `${root}assets/favicon_Site.svg?v=20261207`;
 document.head.append(favicon);
 
 const icons = {
   menu: '<svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
   user: '<svg class="icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10"/></svg>',
+  teacher: '<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  chevron: '<svg class="quick-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  accessibility: '<svg class="accessibility-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.4"/><path d="M5.8 10.3h12.4M12 10.3v4.3m0 0-3.6 4m3.6-4 3.6 4"/></svg>',
 };
 
 const courses = [
@@ -19,6 +95,16 @@ const courses = [
 
 const active = (id) => (page === id || (id === 'emt' && page === 'cursos')) ? ' active' : '';
 const courseLinks = `<a class="dropdown-overview" href="${root}ensino-medio-tecnico/">Visão geral do Ensino Médio Técnico</a>${courses.map(([name, slug]) => `<a href="${root}cursos/${slug}/">${name}</a>`).join('')}`;
+const accessMenu = (label, icon, portalUrl, googleUrl, googleAudience, downloads, downloadNote = '') => `
+  <details class="quick-access">
+    <summary class="quick-link">${icon} ${label}${icons.chevron}</summary>
+    <div class="quick-access-menu">
+      <a href="${portalUrl}" target="_blank" rel="noopener">Acessar ${label}</a>
+      <a href="${googleUrl}" target="_blank" rel="noopener">Gmail institucional ${googleAudience}</a>
+      <div class="quick-access-downloads">${downloads.map(([text, url]) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`).join('')}${downloadNote ? `<span class="quick-access-note">${downloadNote}</span>` : ''}</div>
+    </div>
+  </details>`;
+const quickAccessLinks = `${accessMenu('Aluno Online', icons.user, 'https://aluno.seduc.ce.gov.br/', 'https://accounts.google.com/AddSession?hd=aluno.ce.gov.br&service=mail&continue=https://mail.google.com/mail/', 'do aluno', [['Baixar app para Android', 'https://play.google.com/store/apps/details?id=br.gov.ce.seduc.aluno'], ['Baixar app para iPhone/iPad', 'https://apps.apple.com/br/app/aluno-online-seduc-ce/id1463666621']])}${accessMenu('Professor Online', icons.teacher, 'https://professor.seduc.ce.gov.br/auth/professorsso', 'https://accounts.google.com/AddSession?hd=prof.ce.gov.br&service=mail&continue=https://mail.google.com/mail/', 'do professor', [['Baixar app para Android', 'https://play.google.com/store/apps/details?id=br.gov.ce.seduc.professoronline']], 'App oficial para iPhone/iPad não listado na App Store.')}`;
 
 document.querySelector('[data-site-header]').innerHTML = `
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -27,20 +113,125 @@ document.querySelector('[data-site-header]').innerHTML = `
       <a class="brand" href="${root}" aria-label="EPGT — página inicial">
         <img class="brand-logo" src="${root}assets/logos/eeep-giselda-colorida.svg" alt="EEEP Giselda Teixeira" width="160" height="42">
       </a>
-      <nav class="main-nav" aria-label="Navegação principal">
+      <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
         <ul class="nav-list">
           <li><a class="nav-link${active('inicio')}" href="${root}">Início</a></li>
           <li><a class="nav-link${active('escola')}" href="${root}#a-escola">A escola</a></li>
           <li class="nav-item"><a class="nav-link${active('emt')}" href="${root}ensino-medio-tecnico/">Ensino Médio Técnico <span aria-hidden="true">+</span></a><div class="dropdown">${courseLinks}</div></li>
-          <li><a class="nav-link${active('selecao')}" href="${root}processo-seletivo/">Processo seletivo</a></li>
-          <li><a class="nav-link${active('vida')}" href="${root}vida-na-epgt/">Vida na EPGT</a></li>
           <li><a class="nav-link${active('contato')}" href="${root}contato/">Contato</a></li>
         </ul>
       </nav>
-      <a class="quick-link" href="https://aluno.seduc.ce.gov.br/" target="_blank" rel="noopener">${icons.user} Aluno Online</a>
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">${icons.menu}</button>
+      <div class="header-quick-links" aria-label="Acessos rápidos">${quickAccessLinks}</div>
+      <div class="mobile-quick-links" aria-label="Acessos rápidos">${quickAccessLinks}</div>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-controls="main-navigation" aria-expanded="false">${icons.menu}</button>
     </div>
   </header>`;
+
+document.body.insertAdjacentHTML('beforeend', `
+  <details class="accessibility-tools">
+    <summary aria-label="Abrir recursos de acessibilidade">${icons.accessibility} Acessibilidade</summary>
+    <div class="accessibility-panel" role="group" aria-label="Recursos de acessibilidade">
+      <p class="accessibility-title">Ajustes de visualização</p>
+      <div class="accessibility-controls">
+        <button type="button" data-text-size="up" aria-label="Aumentar o tamanho do texto">A+</button>
+        <button type="button" data-text-size="reset" aria-label="Restaurar o tamanho original do texto">A</button>
+        <button type="button" data-text-size="down" aria-label="Diminuir o tamanho do texto">A−</button>
+      </div>
+      <button class="accessibility-contrast" type="button" aria-pressed="false">Ativar alto contraste</button>
+      <button class="accessibility-vlibras" type="button">Ativar tradução em Libras</button>
+      <p class="accessibility-status" role="status" aria-live="polite"></p>
+    </div>
+  </details>`);
+
+document.body.insertAdjacentHTML('beforeend', `
+  <div class="admissions-notice" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <p></p>
+    <button type="button" aria-label="Fechar aviso">Fechar</button>
+  </div>`);
+const admissionsNotice = document.querySelector('.admissions-notice');
+let admissionsNoticeTimer;
+let admissionsNoticeTrigger;
+const closeAdmissionsNotice = (restoreFocus = false) => {
+  admissionsNotice.classList.remove('is-visible');
+  window.clearTimeout(admissionsNoticeTimer);
+  admissionsNoticeTimer = window.setTimeout(() => { admissionsNotice.hidden = true; }, 220);
+  if (restoreFocus) admissionsNoticeTrigger?.focus();
+};
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-admissions-notice]');
+  if (!trigger) return;
+  event.preventDefault();
+  admissionsNoticeTrigger = trigger;
+  admissionsNotice.querySelector('p').textContent = 'As inscrições não estão abertas no momento. Acompanhe os canais oficiais da EPGT: novas informações sobre o ingresso serão divulgadas ao final do ano.';
+  admissionsNotice.hidden = false;
+  window.requestAnimationFrame(() => admissionsNotice.classList.add('is-visible'));
+  window.clearTimeout(admissionsNoticeTimer);
+  admissionsNoticeTimer = window.setTimeout(() => closeAdmissionsNotice(), 7000);
+});
+admissionsNotice.querySelector('button').addEventListener('click', () => closeAdmissionsNotice(true));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !admissionsNotice.hidden) closeAdmissionsNotice(true);
+});
+
+const accessibilityTools = document.querySelector('.accessibility-tools');
+const accessibilityStatus = document.querySelector('.accessibility-status');
+const savedTextScale = localStorage.getItem('epgt-text-scale') || '100';
+const textScales = ['80', '90', '100', '110', '120', '130', '140', '150'];
+const setTextScale = (scale) => {
+  const normalized = textScales.includes(scale) ? scale : '100';
+  document.documentElement.style.fontSize = `${normalized}%`;
+  localStorage.setItem('epgt-text-scale', normalized);
+};
+setTextScale(savedTextScale);
+const savedContrast = localStorage.getItem('epgt-high-contrast') === 'true';
+document.body.classList.toggle('accessibility-contrast', savedContrast);
+const headerLogo = document.querySelector('.brand-logo');
+const setHeaderLogo = (highContrast) => {
+  headerLogo.src = `${root}assets/logos/eeep-giselda-${highContrast ? 'branca' : 'colorida'}.svg`;
+};
+setHeaderLogo(savedContrast);
+const contrastToggle = document.querySelector('.accessibility-contrast');
+contrastToggle.setAttribute('aria-pressed', String(savedContrast));
+contrastToggle.textContent = savedContrast ? 'Desativar alto contraste' : 'Ativar alto contraste';
+
+document.querySelectorAll('[data-text-size]').forEach((button) => button.addEventListener('click', () => {
+  const currentScale = localStorage.getItem('epgt-text-scale') || '100';
+  const currentIndex = Math.max(0, textScales.indexOf(currentScale));
+  const nextScale = button.dataset.textSize === 'up'
+    ? textScales[Math.min(textScales.length - 1, currentIndex + 1)]
+    : button.dataset.textSize === 'down'
+      ? textScales[Math.max(0, currentIndex - 1)]
+      : '100';
+  setTextScale(nextScale);
+  accessibilityStatus.textContent = nextScale === '100' ? 'Tamanho original do texto restaurado.' : `Tamanho do texto ajustado para ${nextScale} por cento.`;
+}));
+contrastToggle.addEventListener('click', () => {
+  const active = document.body.classList.toggle('accessibility-contrast');
+  localStorage.setItem('epgt-high-contrast', String(active));
+  setHeaderLogo(active);
+  contrastToggle.setAttribute('aria-pressed', String(active));
+  contrastToggle.textContent = active ? 'Desativar alto contraste' : 'Ativar alto contraste';
+  accessibilityStatus.textContent = active ? 'Alto contraste ativado.' : 'Alto contraste desativado.';
+});
+document.querySelector('.accessibility-vlibras').addEventListener('click', () => {
+  if (document.querySelector('[data-vlibras-script]')) {
+    accessibilityStatus.textContent = 'O tradutor VLibras já está carregando ou foi ativado.';
+    return;
+  }
+  const script = document.createElement('script');
+  script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+  script.dataset.vlibrasScript = '';
+  script.onload = () => { accessibilityStatus.textContent = 'VLibras carregado. Use o botão do tradutor que apareceu na página.'; };
+  script.onerror = () => { accessibilityStatus.textContent = 'Não foi possível carregar o VLibras agora. Tente novamente mais tarde.'; script.remove(); };
+  document.body.append(script);
+  accessibilityStatus.textContent = 'Carregando o tradutor VLibras…';
+});
+accessibilityTools.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && accessibilityTools.open) {
+    accessibilityTools.open = false;
+    accessibilityTools.querySelector('summary').focus();
+  }
+});
 
 const footerIcons = {
   instagram: '<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
@@ -67,8 +258,7 @@ document.querySelector('[data-site-footer]').innerHTML = `
           <nav class="footer-nav" aria-label="Navegação do rodapé">
             <a href="${root}#a-escola">A escola</a>
             <a href="${root}ensino-medio-tecnico/">Ensino Médio Técnico</a>
-            <a href="${root}vida-na-epgt/">Vida na EPGT</a>
-            <a href="${root}processo-seletivo/">Processo seletivo</a>
+            <a href="${root}acessibilidade/">Acessibilidade</a>
           </nav>
         </div>
         <div class="footer-col">
@@ -82,7 +272,7 @@ document.querySelector('[data-site-footer]').innerHTML = `
           <h3>Fale com a escola</h3>
           <div class="footer-contact-list">
             <div class="footer-contact-item"><span class="footer-icon-box">${footerIcons.pin}</span><div><strong>Endereço</strong><span>CE-065, km 58, Comunidade de Basílio<br>Palmácia – CE, CEP 62780-000</span></div></div>
-            <div class="footer-contact-item"><span class="footer-icon-box">${footerIcons.phone}</span><div><strong>Telefone</strong><a href="tel:+558531067583">(85) 3106-7583</a></div></div>
+            <div class="footer-contact-item"><span class="footer-icon-box">${footerIcons.phone}</span><div><strong>Telefone</strong><a href="tel:+558533391120">(85) 3339-1120</a></div></div>
             <div class="footer-contact-item"><span class="footer-icon-box">${footerIcons.mail}</span><div><strong>E-mail</strong><a href="mailto:eeepgiseldateixeira@escola.ce.gov.br">eeepgiseldateixeira@escola.ce.gov.br</a></div></div>
           </div>
         </div>
@@ -126,6 +316,69 @@ document.addEventListener('keydown', (event) => {
 });
 document.addEventListener('click', (event) => {
   if (menu?.classList.contains('open') && !header.contains(event.target)) setMenuOpen(false);
+  if (!event.target.closest('.quick-access')) closeAllQuickAccessMenus();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeAllQuickAccessMenus();
+});
+const quickAccessMenus = [...document.querySelectorAll('.quick-access')];
+const quickAccessCloseTimers = new WeakMap();
+const closeAllQuickAccessMenus = () => quickAccessMenus.forEach((item) => {
+  clearTimeout(quickAccessCloseTimers.get(item));
+  item.removeAttribute('open');
+  delete item.dataset.pinned;
+  delete item.dataset.hoverOpen;
+});
+const closeOtherQuickAccessMenus = (current) => quickAccessMenus.forEach((item) => {
+  if (item !== current) {
+    clearTimeout(quickAccessCloseTimers.get(item));
+    item.removeAttribute('open');
+    delete item.dataset.pinned;
+    delete item.dataset.hoverOpen;
+  }
+});
+quickAccessMenus.forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (item.open) closeOtherQuickAccessMenus(item);
+  });
+  item.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    clearTimeout(quickAccessCloseTimers.get(item));
+    if (item.dataset.pinned === 'true') return;
+    closeOtherQuickAccessMenus(item);
+    item.dataset.hoverOpen = 'true';
+    item.setAttribute('open', '');
+  });
+  item.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse' || item.dataset.hoverOpen !== 'true' || item.dataset.pinned === 'true') return;
+    clearTimeout(quickAccessCloseTimers.get(item));
+    const timer = setTimeout(() => {
+      if (item.matches(':hover') || item.dataset.pinned === 'true') return;
+      item.removeAttribute('open');
+      delete item.dataset.hoverOpen;
+    }, 320);
+    quickAccessCloseTimers.set(item, timer);
+  });
+  item.querySelector('summary')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    clearTimeout(quickAccessCloseTimers.get(item));
+    if (item.dataset.pinned === 'true') {
+      item.removeAttribute('open');
+      delete item.dataset.pinned;
+      delete item.dataset.hoverOpen;
+      return;
+    }
+    closeOtherQuickAccessMenus(item);
+    item.dataset.pinned = 'true';
+    item.setAttribute('open', '');
+  });
+  item.querySelectorAll('.quick-access-menu a').forEach((link) => {
+    link.addEventListener('click', () => {
+      item.removeAttribute('open');
+      delete item.dataset.pinned;
+      delete item.dataset.hoverOpen;
+    });
+  });
 });
 window.addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 12), { passive: true });
 
