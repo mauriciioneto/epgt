@@ -89,6 +89,7 @@ document.head.append(favicon);
 
 const icons = {
   menu: '<svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  close: '<svg class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>',
   user: '<svg class="icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10"/></svg>',
   teacher: '<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
   chevron: '<svg class="quick-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
@@ -123,15 +124,19 @@ document.querySelector('[data-site-header]').innerHTML = `
         <img class="brand-logo" src="${root}assets/logos/eeep-giselda-colorida.svg" alt="EEEP Giselda Teixeira" width="160" height="42">
       </a>
       <nav class="main-nav" id="main-navigation" aria-label="Navegação principal">
+        <div class="mobile-nav-head">
+          <a class="mobile-nav-brand" href="${root}" tabindex="-1" aria-hidden="true"><img src="${root}assets/logos/eeep-giselda-colorida.svg" alt="" width="160" height="42"></a>
+          <button class="mobile-menu-close" type="button" aria-label="Fechar menu">${icons.close}</button>
+        </div>
         <ul class="nav-list">
           <li><a class="nav-link${active('inicio')}" href="${root}">Início</a></li>
           <li><a class="nav-link${active('escola')}" href="${root}#a-escola">A escola</a></li>
           <li class="nav-item"><a class="nav-link${active('emt')}" href="${root}ensino-medio-tecnico/">Ensino Médio Técnico <span aria-hidden="true">+</span></a><div class="dropdown">${courseLinks}</div></li>
           <li><a class="nav-link${active('contato')}" href="${root}contato/">Contato</a></li>
         </ul>
+        <div class="mobile-quick-links" aria-label="Acessos rápidos">${quickAccessLinks}</div>
       </nav>
       <div class="header-quick-links" aria-label="Acessos rápidos">${quickAccessLinks}</div>
-      <div class="mobile-quick-links" aria-label="Acessos rápidos">${quickAccessLinks}</div>
       <button class="menu-toggle" aria-label="Abrir menu" aria-controls="main-navigation" aria-expanded="false">${icons.menu}</button>
     </div>
   </header>`;
@@ -307,13 +312,19 @@ document.querySelector('[data-scroll-top]')?.addEventListener('click', () => {
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('.main-nav');
 const toggle = document.querySelector('.menu-toggle');
+const menuClose = document.querySelector('.mobile-menu-close');
 const setMenuOpen = (open) => {
   menu.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
+  document.querySelectorAll('body > :not([data-site-header])').forEach((element) => { element.inert = open; });
+  if (toggle) toggle.innerHTML = open ? icons.close : icons.menu;
   toggle?.setAttribute('aria-expanded', String(open));
   toggle?.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  if (open) requestAnimationFrame(() => menuClose?.focus());
 };
 
 toggle?.addEventListener('click', () => setMenuOpen(!menu.classList.contains('open')));
+menuClose?.addEventListener('click', () => { setMenuOpen(false); toggle?.focus(); });
 menu?.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenuOpen(false);
 });
