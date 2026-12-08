@@ -15,14 +15,21 @@ const loaderCaption = pageLoader.querySelector('.loader-caption');
 const pageImages = [...document.images];
 pageImages.forEach((image) => {
   if (image.loading === 'lazy') {
-    image.fetchPriority = 'low';
+    image.fetchPriority = image.closest('.impact-mosaic') ? 'high' : 'auto';
     image.loading = 'eager';
   }
 });
-const imageReady = (image) => image.complete ? Promise.resolve() : new Promise((resolve) => {
-  image.addEventListener('load', resolve, { once: true });
-  image.addEventListener('error', resolve, { once: true });
-});
+const imageReady = async (image) => {
+  if (!image.complete) {
+    await new Promise((resolve) => {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', resolve, { once: true });
+    });
+  }
+  if (image.naturalWidth && typeof image.decode === 'function') {
+    try { await image.decode(); } catch {}
+  }
+};
 const fontsReady = document.fonts?.ready || Promise.resolve();
 const documentResourcesReady = document.readyState === 'complete'
   ? Promise.resolve()
@@ -46,7 +53,9 @@ const hidePageLoader = () => {
   pageLoader.classList.add('is-leaving');
   window.setTimeout(() => pageLoader.remove(), 500);
 };
-Promise.all(resources.map((resource) => Promise.resolve(resource).catch(() => {}))).then(() => {
+Promise.all(resources.map((resource) => Promise.resolve(resource).catch(() => {}))).then(() => new Promise((resolve) => {
+  requestAnimationFrame(() => requestAnimationFrame(resolve));
+})).then(() => {
   updateLoaderProgress(100);
   loaderCaption.textContent = 'Tudo pronto!';
   window.setTimeout(hidePageLoader, 1000);
