@@ -313,8 +313,11 @@ const header = document.querySelector('.site-header');
 const menu = document.querySelector('.main-nav');
 const toggle = document.querySelector('.menu-toggle');
 const menuClose = document.querySelector('.mobile-menu-close');
+const mobileMenuQuery = window.matchMedia('(max-width:1080px)');
+menu.inert = mobileMenuQuery.matches;
 const setMenuOpen = (open) => {
   menu.classList.toggle('open', open);
+  menu.inert = !open && mobileMenuQuery.matches;
   document.body.classList.toggle('menu-open', open);
   document.querySelectorAll('body > :not([data-site-header])').forEach((element) => { element.inert = open; });
   if (toggle) toggle.innerHTML = open ? icons.close : icons.menu;
@@ -322,6 +325,11 @@ const setMenuOpen = (open) => {
   toggle?.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   if (open) requestAnimationFrame(() => menuClose?.focus());
 };
+
+mobileMenuQuery.addEventListener('change', (event) => {
+  if (!event.matches && menu.classList.contains('open')) setMenuOpen(false);
+  else menu.inert = event.matches && !menu.classList.contains('open');
+});
 
 toggle?.addEventListener('click', () => setMenuOpen(!menu.classList.contains('open')));
 menuClose?.addEventListener('click', () => { setMenuOpen(false); toggle?.focus(); });

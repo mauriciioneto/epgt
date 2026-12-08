@@ -473,6 +473,8 @@ body[data-page="inicio"] .hero { margin-top: -98px; padding: clamp(8rem, 12vw, 1
   body.menu-open::before { position:fixed; z-index:99; inset:0; background:rgba(22,23,26,.32); content:''; }
   body.menu-open { overflow:hidden; }
   .main-nav { position:fixed; z-index:110; inset:88px 1rem auto; max-height:calc(100dvh - 104px); overflow-y:auto; overscroll-behavior:contain; padding:1rem; border-radius:var(--radius-md); background:white; border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.16); opacity:0; visibility:hidden; transform:translateY(-10px); }
+  .main-nav:not(.open) { pointer-events:none; }
+  .main-nav:not(.open) .dropdown { opacity:0; visibility:hidden; pointer-events:none; }
   .main-nav.open { opacity:1; visibility:visible; transform:none; }
   .nav-list { align-items:stretch; flex-direction:column; gap:0; }
   .nav-link { width:100%; padding:1rem .5rem; border-bottom:1px solid var(--line); }
